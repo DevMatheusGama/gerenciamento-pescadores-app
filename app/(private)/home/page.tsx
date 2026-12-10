@@ -17,7 +17,7 @@ export default function HomePage() {
   const { resumo, pagamentosRecentes, carregando } = useDashboard();
 
   return (
-    <main className="min-h-screen bg-slate-50 xl:ml-60">
+    <main className="min-h-screen bg-slate-50">
       <Sidebar />
 
       {isOpen && (
@@ -29,7 +29,7 @@ export default function HomePage() {
 
       <PageHeader titulo="Visão Geral" subtitulo="Acompanhe os indicadores da associação" />
 
-      <div className={`space-y-5 p-4 transition-opacity sm:p-6 ${carregando ? "opacity-60" : ""}`}>
+      <div className={`space-y-5 p-4 transition-opacity sm:p-6 xl:ml-60 ${carregando ? "opacity-60" : ""}`}>
         <HeroBanner />
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

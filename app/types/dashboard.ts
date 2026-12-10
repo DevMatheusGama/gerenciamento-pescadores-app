@@ -1,17 +1,30 @@
+export type Endereco = {
+    municipio: string;
+    bairro: string;
+    CEP?: string;
+    logradouroNumero?: string;
+    complemento?: string;
+};
+
 export type Parcela = {
-  parcela_id: string;
-  nomePescador: string;
-  nomeMes: string;
-  mes: number;
-  valor: number;
-  pago: boolean;
-  dataPagamento: string | null;
+    parcela_id: number | string;
+    nomePescador?: string;
+    nomeMes: string;
+    mes: number;
+    valor: number;
+    pago: boolean;
+    dataPagamento?: string | null;
 };
 
 export type Pescador = {
-  pescador_id: string;
-  nome: string;
-  parcelas: Parcela[];
+    pescador_id: string;
+    nome: string;
+    cpf: string;
+    contato?: string;
+    observacao?: string | null;
+    endereco?: Endereco;
+    dataCadastro?: string;
+    parcelas?: Parcela[];
 };
 
 export type PagamentoMes = {

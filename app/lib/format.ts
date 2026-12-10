@@ -1,4 +1,15 @@
+import { Pescador } from "../types/dashboard";
+
 const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+export const formatCpf = (cpf: string) =>
+    cpf
+        .replace(/\D/g, "")
+        .replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+
+        
+export const formatarData = (data?: string | null) =>
+    data ? new Date(data).toLocaleDateString("pt-BR") : "—";
 
 export const formatarMoeda = (valor: number) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -25,3 +36,12 @@ export function maximoBonito(valor: number) {
   const nice = [1, 2, 2.5, 5, 10].find((n) => valor / exp <= n) ?? 10;
   return nice * exp;
 }
+
+export const contarPagas = (p: Pescador) =>
+    (p.parcelas ?? []).filter((parcela) => parcela.pago).length;
+
+export const contarPendentes = (p: Pescador) =>
+    (p.parcelas ?? []).filter((parcela) => !parcela.pago).length;
+
+export const brl = (valor: number) =>
+    valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

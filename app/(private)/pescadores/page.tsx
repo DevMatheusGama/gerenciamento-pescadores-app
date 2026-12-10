@@ -1,12 +1,12 @@
 "use client";
 
-import Sidebar from "@/app/Component/sidebar/Sidebar";
 import PageHeader from "@/app/Component/PageHeader";
 import { useSidebar } from "@/app/contexts/SidebarContext";
 import { PescadoresToolbar } from "@/app/Component/pescadores/PescadoresToolbar";
 import { useTabelaPescadores } from "@/app/hooks/useTabelaPescadores";
 import { usePescadores } from "@/app/hooks/usePescadores";
 import { PescadoresTable } from "@/app/Component/pescadores/PescadoresTable";
+import Sidebar from "@/app/Component/Sidebar";
 
 export default function PescadoresPage() {
     const { isOpen, toggleSidebar } = useSidebar();

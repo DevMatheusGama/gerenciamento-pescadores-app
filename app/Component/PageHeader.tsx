@@ -9,7 +9,7 @@ export default function PageHeader({ titulo, subtitulo }: Props) {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white px-5">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white px-5 xl:ml-60">
       <button
         onClick={toggleSidebar}
         aria-label="Abrir menu"

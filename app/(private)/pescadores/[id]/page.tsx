@@ -1,15 +1,12 @@
-'use client'
+import { Suspense } from "react";
+import PescadorDetalhes from "./PescadorDetalhes";
 
-import { useParams } from "next/navigation"
-
-export default async function pescadorId() {
-    const params = useParams()
-    
-    const id = params.id;
-
+export default function PescadorDetalhesPage() {
     return (
-        <div>
-            Pescador com id: {id}
-        </div>
-    )
+        <Suspense
+            fallback={<p className="p-6 text-sm text-slate-500">Carregando...</p>}
+        >
+            <PescadorDetalhes />
+        </Suspense>
+    );
 }
