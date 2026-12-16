@@ -1,5 +1,5 @@
 import { AlertTriangle, RefreshCw } from "lucide-react";
-import { Parcela } from "@/app/types/dashboard";
+import { Parcela } from "@/app/types/types";
 import CardParcela from "./CardParcela";
 
 type Props = {

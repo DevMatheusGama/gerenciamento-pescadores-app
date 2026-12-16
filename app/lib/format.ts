@@ -1,4 +1,4 @@
-import { Pescador } from "../types/dashboard";
+import { Pescador } from "../types/types";
 
 const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
@@ -43,5 +43,5 @@ export const contarPagas = (p: Pescador) =>
 export const contarPendentes = (p: Pescador) =>
     (p.parcelas ?? []).filter((parcela) => !parcela.pago).length;
 
-export const brl = (valor: number) =>
-    valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+export const brl = (valor?: number | null) =>
+    (valor ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

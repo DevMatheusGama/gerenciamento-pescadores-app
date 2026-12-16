@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { formatarEixo, formatarMes, formatarMoeda, maximoBonito } from "@/app/lib/format";
-import type { PagamentoMes } from "@/app/types/dashboard";
+import type { PagamentoMes } from "@/app/types/types";
 
 type Props = { dados: PagamentoMes[]; carregando: boolean };
 

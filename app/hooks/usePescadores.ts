@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/app/lib/api";
-import { Pescador } from "@/app/types/dashboard";
+import { Pescador } from "@/app/types/types";
 
 export function usePescadores() {
     const [pescadores, setPescadores] = useState<Pescador[]>([]);

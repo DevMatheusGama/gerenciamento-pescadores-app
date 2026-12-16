@@ -20,7 +20,7 @@ export default function SidebarNav() {
     const navLinks: NavLinks[] = [
         { href: "/home", label: "Visão Geral", icon: <LayoutDashboard size={18} /> },
         { href: "/pescadores", label: "Pescadores", icon: <Users size={18} /> },
-        { href: "/parcelas", label: "Parcelas", icon: <CreditCard size={18} /> },
+        { href: "/parcelas", label: "Parcelase Pagamentos", icon: <CreditCard size={18} /> },
         { href: "/usuarios", label: "Usuários", icon: <UserCog size={18} /> },
         { href: "/configuracoes", label: "Configurações", icon: <Settings size={18} /> },
     ];

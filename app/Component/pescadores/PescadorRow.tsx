@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Eye, Pencil } from "lucide-react";
-import { Pescador } from "@/app/types/dashboard";
+import { Pescador } from "@/app/types/types";
 import { contarPagas, contarPendentes, formatarData } from "@/app/lib/format";
 import { DeletePescadorButton } from "@/app/Component/pescadores/DeletePescadorButton";
 

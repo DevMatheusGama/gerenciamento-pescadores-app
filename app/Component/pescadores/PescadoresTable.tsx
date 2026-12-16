@@ -1,5 +1,5 @@
 import { SortKey, SortDir } from "@/app/hooks/useTabelaPescadores";
-import { Pescador } from "@/app/types/dashboard";
+import { Pescador } from "@/app/types/types";
 import { SortableTh } from "./SortableTh";
 import { PescadorRow } from "./PescadorRow";
 import { Pagination } from "./Pagination";

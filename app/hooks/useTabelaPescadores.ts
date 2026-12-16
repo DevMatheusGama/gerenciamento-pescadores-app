@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Pescador } from "@/app/types/dashboard";
+import { Pescador } from "@/app/types/types";
 import { contarPagas } from "@/app/lib/format";
 
 export const POR_PAGINA = 8;

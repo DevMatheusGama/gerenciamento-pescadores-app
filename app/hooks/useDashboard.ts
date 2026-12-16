@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/app/lib/api";
-import type { Dashboard, PagamentoRecente, Pescador } from "@/app/types/dashboard";
+import type { Dashboard, PagamentoRecente, Pescador } from "@/app/types/types";
 
 export function useDashboard() {
   const [dashboard, setDashboard] = useState<Dashboard>();

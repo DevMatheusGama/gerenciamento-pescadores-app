@@ -1,6 +1,6 @@
 import { Check, Clock } from "lucide-react";
 import { brl, formatarData } from "@/app/lib/format";
-import { Parcela } from "@/app/types/dashboard";
+import { Parcela } from "@/app/types/types";
 
 type Props = {
     parcela: Parcela;

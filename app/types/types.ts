@@ -1,3 +1,14 @@
+export type SituacaoParcela = "pago" | "pendente";
+
+export type ParcelaLinha = {
+    pescador_id: string | number;
+    pescador_nome: string;
+    mes: number;          
+    valor: number;
+    pago: boolean;
+    dataPagamento: string | null;
+};
+
 export type Endereco = {
     municipio: string;
     bairro: string;

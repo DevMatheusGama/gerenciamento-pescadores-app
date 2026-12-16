@@ -69,8 +69,8 @@ export default function PescadorDetalhes() {
                 {pagamento.parcelaSelecionada && (
                     <ModalConfirmarPagamento
                         nome={pescador.nome}
-                        parcela={pagamento.parcelaSelecionada}
-                        ano={ano}
+                        referencia={`${pagamento.parcelaSelecionada.nomeMes}/${ano}`}
+                        valor={pagamento.parcelaSelecionada.valor}
                         pagando={pagamento.pagando}
                         erro={pagamento.erroPagamento}
                         onCancelar={pagamento.fecharModal}

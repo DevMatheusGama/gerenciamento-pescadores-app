@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { formatarMoeda } from "@/app/lib/format";
-import type { PagamentoRecente } from "@/app/types/dashboard";
+import type { PagamentoRecente } from "@/app/types/types";
 
 type Props = { pagamentos: PagamentoRecente[]; carregando: boolean };
 

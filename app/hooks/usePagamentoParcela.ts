@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { api } from "@/app/lib/api";
-import { Parcela } from "@/app/types/dashboard";
+import { Parcela } from "@/app/types/types";
 
 export function usePagamentoParcela(id: string, aoPagar: () => Promise<void> | void) {
     const [parcelaSelecionada, setParcelaSelecionada] = useState<Parcela | null>(null);

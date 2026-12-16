@@ -1,7 +1,7 @@
 import { MapPin, Phone, User } from "lucide-react";
 import Campo from "@/app/Component/pescador/Campo";
 import { formatCpf, formatarData } from "@/app/lib/format";
-import { Pescador } from "@/app/types/dashboard";
+import { Pescador } from "@/app/types/types";
 
 type Props = {
     pescador: Pescador;
