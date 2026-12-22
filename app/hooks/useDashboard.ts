@@ -21,6 +21,12 @@ export function useDashboard() {
       if (!ativo) return;
       if (dash.status === "fulfilled") setDashboard(dash.value.data);
       if (lista.status === "fulfilled") setPescadores(lista.value.data ?? []);
+      if (lista.status === "fulfilled") {
+        console.log("Resposta da API:", lista.value.data);
+        console.log("É array?", Array.isArray(lista.value.data));
+
+        setPescadores(lista.value.data ?? []);
+      }
       setCarregando(false);
     }
 
@@ -64,7 +70,7 @@ export function useDashboard() {
           (p.parcelas ?? [])
             .filter((parcela) => parcela.pago && parcela.dataPagamento)
             .map((parcela) => ({
-              id: parcela.parcela_id,
+              id: String(parcela.parcela_id),
               nome: p.nome,
               referencia: parcela.nomeMes,
               valor: parcela.valor,

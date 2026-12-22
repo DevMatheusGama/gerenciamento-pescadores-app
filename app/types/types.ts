@@ -53,9 +53,21 @@ export type Dashboard = {
 };
 
 export type PagamentoRecente = {
-  id: string;
-  nome: string;
-  referencia: string;
-  valor: number;
-  data: Date;
-};
+    id: string;
+    nome: string;
+    referencia: string;
+    valor: number;
+    data: Date;
+}
+
+export type LoginResponse = {
+  token: string;
+  roles: string[];
+}
+
+export type UsuarioResponse = {
+    id: string;
+    name: string;
+    email: string;
+    roles: string[];
+}

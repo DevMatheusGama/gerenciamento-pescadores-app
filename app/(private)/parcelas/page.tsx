@@ -16,7 +16,7 @@ export default function ParcelaPage() {
         carregando, filtradas, totais,
         busca, setBusca, filtro, setFiltro,
         selecionada, setSelecionada,
-        pagando, erro, confirmarPagamento, fecharModal, exportar,
+        pagando, erro, confirmarPagamento, fecharModal,
     } = useParcelasPage();
 
     return (

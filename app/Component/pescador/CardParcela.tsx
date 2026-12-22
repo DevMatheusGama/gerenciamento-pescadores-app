@@ -1,6 +1,7 @@
 import { Check, Clock } from "lucide-react";
 import { brl, formatarData } from "@/app/lib/format";
 import { Parcela } from "@/app/types/types";
+import { useAuth } from "@/app/contexts/AuthContext";
 
 type Props = {
     parcela: Parcela;
@@ -10,6 +11,8 @@ type Props = {
 
 export default function CardParcela({ parcela, ano, onPagar }: Props) {
     const { nomeMes, valor, pago, dataPagamento } = parcela;
+
+    const { isAdmin } = useAuth();
 
     return (
         <div
@@ -37,12 +40,12 @@ export default function CardParcela({ parcela, ano, onPagar }: Props) {
                             <Clock size={12} />
                             Pendente
                         </p>
-                        <button
+                        {isAdmin && <button
                             onClick={onPagar}
                             className="w-full rounded-md bg-sky-600 px-2 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sky-700"
                         >
                             Registrar pagamento
-                        </button>
+                        </button>}
                     </>
                 )}
             </div>

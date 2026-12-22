@@ -3,6 +3,7 @@ import { Eye, Pencil } from "lucide-react";
 import { Pescador } from "@/app/types/types";
 import { contarPagas, contarPendentes, formatarData } from "@/app/lib/format";
 import { DeletePescadorButton } from "@/app/Component/pescadores/DeletePescadorButton";
+import { useAuth } from "@/app/contexts/AuthContext";
 
 type Props = {
     pescador: Pescador;
@@ -12,6 +13,8 @@ type Props = {
 export function PescadorRow({ pescador: p, onDeleted }: Props) {
     const pagas = contarPagas(p);
     const pendentes = contarPendentes(p);
+
+    const { isAdmin } = useAuth();
 
     return (
         <tr className="border-b border-black/5 last:border-0 hover:bg-gray-50/60">
@@ -39,18 +42,22 @@ export function PescadorRow({ pescador: p, onDeleted }: Props) {
                     >
                         <Eye size={16} />
                     </Link>
-                    <Link
-                        href={`/pescadores/${p.pescador_id}/editar`}
-                        className="hover:text-black/60"
-                        aria-label="Editar"
-                    >
-                        <Pencil size={16} />
-                    </Link>
-                    <DeletePescadorButton
-                        id={p.pescador_id}
-                        nome={p.nome}
-                        onDeleted={onDeleted}
-                    />
+
+                    {isAdmin &&
+                        <Link
+                            href={`/pescadores/${p.pescador_id}/editar`}
+                            className="hover:text-black/60"
+                            aria-label="Editar"
+                        >
+                            <Pencil size={16} />
+                        </Link>}
+
+                    {isAdmin &&
+                        <DeletePescadorButton
+                            id={p.pescador_id}
+                            nome={p.nome}
+                            onDeleted={onDeleted}
+                        />}
                 </div>
             </td>
         </tr>

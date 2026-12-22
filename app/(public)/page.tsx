@@ -7,8 +7,11 @@ import { useForm } from "react-hook-form";
 import z, { email } from "zod";
 import { api } from "../lib/api";
 import { useRouter } from "next/navigation";
+import { LoginResponse } from "../types/types";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function login() {
+  const { setRoles } = useAuth();
 
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erroLogin, setErroLogin] = useState("");
@@ -33,9 +36,12 @@ export default function login() {
     setCarregando(true);
 
     try {
-      await api.post("/auth/login", data)
+      const response = await api.post<LoginResponse>("/auth/login", data)
 
       console.log(data)
+      
+      setRoles(response.data.roles)
+
       reset()
       
       router.replace("/home")

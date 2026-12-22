@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Plus, Search } from "lucide-react";
+import { useAuth } from "@/app/contexts/AuthContext";
 
 export default function HeroBanner() {
+  const { isAdmin } = useAuth();
   return (
     <section className="relative overflow-hidden rounded-2xl bg-linear-to-r from-sky-600 via-sky-500 to-cyan-400 px-6 py-7 text-white shadow-sm sm:px-7">
       <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-white/10" />
@@ -29,13 +31,13 @@ export default function HeroBanner() {
             <Search size={16} />
             Buscar associado
           </Link>
-          <Link
+          {isAdmin && <Link
             href="/cadastrar"
             className="flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-sky-600 shadow-sm transition hover:bg-sky-50"
           >
             <Plus size={16} />
             Novo pescador
-          </Link>
+          </Link>}
         </div>
       </div>
     </section>
