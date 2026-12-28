@@ -4,10 +4,10 @@ import { Fish, X } from "lucide-react";
 import SidebarNav from "./navbar";
 import { useSidebar } from "../contexts/SidebarContext";
 import ButtonLogout from "./ButtonLogout";
-import { useState, useEffect } from "react";
-import { api } from "../lib/api";
 import { useAuth } from "../contexts/AuthContext";
-import { UsuarioResponse } from "../types/types";
+import { Inter } from "next/font/google";
+
+const inter = Inter({ subsets: ['latin'] });
 
 export default function Sidebar() {
 
@@ -15,7 +15,7 @@ export default function Sidebar() {
     const { usuario } = useAuth();
 
     return (
-        <div className={`fixed left-0 top-0 w-60 h-screen z-50 bg-white border-r border-black/10 transition-transform duration-300 xl:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        <div className={`${inter.className} antialiased fixed left-0 top-0 w-60 h-screen z-50 bg-white border-r border-black/10 transition-transform duration-300 xl:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
             <aside className="flex items-center gap-3 px-3 py-5 border-b border-black/10">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white">
                     <Fish size={20} />

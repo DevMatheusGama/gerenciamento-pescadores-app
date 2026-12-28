@@ -65,9 +65,10 @@ export type LoginResponse = {
   roles: string[];
 }
 
-export type UsuarioResponse = {
-    id: string;
+export type Usuario = {
+    id: number;
     name: string;
     email: string;
+    ultimoAcesso: string | null;
     roles: string[];
-}
+};

@@ -45,3 +45,8 @@ export const contarPendentes = (p: Pescador) =>
 
 export const brl = (valor?: number | null) =>
     (valor ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+export const formatarAcesso = (data: string | null) =>
+    data
+        ? new Date(data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
+        : "Nunca acessou";
