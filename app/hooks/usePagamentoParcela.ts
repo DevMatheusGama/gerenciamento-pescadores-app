@@ -12,7 +12,7 @@ export function usePagamentoParcela(id: string, aoPagar: () => Promise<void> | v
         setPagando(true);
         setErroPagamento(null);
         try {
-            await api.patch(`/pescadores/${id}/parcelas/${parcelaSelecionada.mes}/pagar`);
+            await api.patch(`/parcelas/${id}/parcela/${parcelaSelecionada.mes}/pagar`);
             setParcelaSelecionada(null);
             await aoPagar();
         } catch {
